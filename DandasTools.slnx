@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="readme.md" />
+  </Folder>
+  <Project Path="DandasTools.Domain/DandasTools.Core.csproj" Id="4f1dd5bb-3996-486c-919b-3655e85d0995" />
+  <Project Path="DandasTools/DandasTools.UI.csproj">
+    <BuildDependency Project="ddxDb/DandasTools.Infrastructure.csproj" />
+  </Project>
+  <Project Path="ddxDb/DandasTools.Infrastructure.csproj" />
+</Solution>

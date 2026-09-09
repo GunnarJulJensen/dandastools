@@ -1,0 +1,143 @@
+﻿@page "/dandas"
+@using DandasTools.Core.Models
+@using DandasTools.Core.Services
+@inject IJSRuntime JS
+@inject NavigationManager navManager
+@inject DatabaseState DbState
+@inject KnudeService KnudeService
+
+<h3>Dandas</h3>
+<h3>Vælg fil fra lokale filsystem (Native)</h3>
+
+<button class="btn btn-primary" @onclick="PickFileAsync">Vælg fil</button>
+@if (!string.IsNullOrEmpty(selectedFilePath))
+{
+    <div class="mt-3 card p-3">
+        <h5>Filoplysninger:</h5>
+        <p><strong>Navn:</strong> @selectedFileName</p>
+        <p><strong>Fuld Sti:</strong> <code>@selectedFilePath</code></p>
+        <p><strong>Antal knuder:</strong> @knudeAntal</p>
+        @if (fileContent != null)
+        {
+            <p><strong>Indhold (første 200 tegn):</strong></p>
+            <pre>@fileContent</pre>
+        }
+    </div>
+	<table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>KnudeKode</th>
+                <th>Knudenavn</th>
+                <th>KategoriAfloebKode</th>
+                <th>TypeAfloebKode</th>
+                <th>Wkt</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var knude in knuder)
+            {
+                <tr>
+                    <td>@knude.Id</td>
+                    <td>@knude.KnudeKode</td>
+                    <td>@knude.Knudenavn</td>
+                    <td>@knude.KategoriAfloebKode</td>
+                    <td>@knude.TypeAfloebKode</td>
+                    <td>@knude.Wkt</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+<button class="btn btn-primary" @onclick="OpenDB">Åbn database</button>
+@if (!string.IsNullOrEmpty(errorMessage))
+{
+    <div class="alert alert-danger mt-3">@errorMessage</div>
+}
+<br />  
+
+<button @onclick="RunTS">Beregn i TypeScript</button>
+<p>Resultat: @result</p>
+
+@code {
+	private int result;
+	private int knudeAntal;
+	private List<DandasKnude>  knuder = new List<DandasKnude>();
+	private string? selectedFileName;
+	private string? selectedFilePath;
+	private string? fileContent;
+	private string? errorMessage;
+	private async Task RunTS()
+	{
+		result = await JS.InvokeAsync<int>("myTSLibrary.calculateTotal", 10, 25);
+
+	}
+
+	protected override void OnInitialized()
+	{
+		DbState.OnChange += StateHasChanged;
+	}
+
+	private async Task PickFileAsync()
+	{
+		errorMessage = null;
+
+		try
+		{
+			// 1. Definer tilpasset filtype for .mdb
+			var mdbFileType = new FilePickerFileType(
+				new Dictionary<DevicePlatform, IEnumerable<string>>
+                {
+                    // Windows: Filendelsen inklusiv punktum
+                    { DevicePlatform.WinUI, new[] { ".mdb" } },
+
+// Android: MIME-type (Access-databaser bruger ofte dette)
+                    { DevicePlatform.Android, new[] { "application/x-msaccess", "application/msaccess" } },
+
+// macOS og iOS: Uniform Type Identifier (UTI) eller filendelse
+                    { DevicePlatform.MacCatalyst, new[] { "com.microsoft.access.database", "mdb" } },
+                    { DevicePlatform.iOS, new[] { "com.microsoft.access.database", "mdb" } }
+                });
+
+			// 2. Sæt mulighederne i PickOptions
+			var options = new PickOptions
+            {
+                PickerTitle = "Vælg venligst en .mdb databasefil",
+                FileTypes = mdbFileType
+            };
+
+			// 3. Åbn filvælgeren
+			FileResult? result = await FilePicker.Default.PickAsync(options);
+
+			if (result != null)
+			{
+				selectedFileName = result.FileName;
+				selectedFilePath = result.FullPath;
+				await OpenDB();
+				// Her kan du nu arbejde videre med din .mdb filsti
+			}
+		}
+		catch (Exception ex)
+		{
+			errorMessage = $"Der opstod en fejl: {ex.Message}";
+		}
+	}
+
+	private async Task OpenDB()
+	{
+
+
+		if (!string.IsNullOrEmpty(selectedFilePath))
+		{
+			DbState.SelectedDatabasePath = selectedFilePath;
+			 
+
+			knudeAntal =  await KnudeService.GetKnudeAntal(); 
+			knuder = await KnudeService.GetKnudeListe(0,10);
+		}
+		else
+		{
+			errorMessage = "Ingen fil valgt. Vælg venligst en .mdb fil først.";
+		}
+	}   
+}

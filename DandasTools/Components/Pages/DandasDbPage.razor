@@ -1,0 +1,46 @@
+﻿@page "/dandasdb"
+@using DandasTools.Core.Services
+@using DandasTools.Core.Models
+@* DataOverview.razor *@
+@implements IDisposable
+@inject DatabaseState DbState
+@inject KnudeService knudeService
+
+<h3>Data Visning</h3>
+
+@if (!DbState.HasSelectedDatabase)
+{
+	<div class="alert alert-warning">Ingen database valgt endnu.</div>
+}
+else
+{
+	<p>Arbejder på: <strong>@DbState.SelectedDatabasePath</strong></p>
+	@* Her kan du bruge din Sylvan.Data.Access driver til at åbne stien *@
+	<button class="btn btn-primary" @onclick="OpenDB">Åbn database</button>
+
+}
+
+@code {
+	protected override void OnInitialized()
+	{
+		DbState.OnChange += StateHasChanged;
+	}
+
+	public void Dispose()
+	{
+		DbState.OnChange -= StateHasChanged;
+	}
+	private async Task OpenDB()
+	{
+
+
+		if (!string.IsNullOrEmpty(DbState.SelectedDatabasePath))
+		{
+
+			//knudeService = new KnudeServic//e(DbState.SelectedDatabasePath);
+
+			DandasKnude? knude = await knudeService.GetKnudeById(2); // Eksempel på at hente en knude med ID 2
+        }
+       
+    }
+}

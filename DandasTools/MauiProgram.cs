@@ -1,0 +1,35 @@
+﻿using Microsoft.Extensions.Logging;
+using DandasTools.Core.Services;
+using DandasTools.Core.Interfaces;
+using DandasTools.Infrastructure.Repository;
+
+
+namespace DandasTools
+{
+    public static class MauiProgram
+    {
+        public static MauiApp CreateMauiApp()
+        {
+            var builder = MauiApp.CreateBuilder();
+            builder
+                .UseMauiApp<App>()
+                .ConfigureFonts(fonts =>
+                {
+                    fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
+                });
+
+            builder.Services.AddMauiBlazorWebView();
+            builder.Services.AddSingleton<DatabaseState>();
+            builder.Services.AddScoped<IKnudeRepository, KnudeRepository>();
+            builder.Services.AddScoped<KnudeService>();
+
+
+#if DEBUG
+            builder.Services.AddBlazorWebViewDeveloperTools();
+            builder.Logging.AddDebug();
+#endif
+
+            return builder.Build();
+        }
+    }
+}

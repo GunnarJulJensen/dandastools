@@ -1,0 +1,18 @@
+﻿{
+	"compilerOptions": {
+		"target": "ES2022",
+		"module": "ESNext",
+		"outDir": "./wwwroot/js",
+		"rootDir": "./Scripts",
+		"strict": true,
+		"sourceMap": true,
+		"noImplicitAny": true
+	},
+	"include": [
+		"Scripts/**/*"
+	],
+	"exclude": [
+		"node_modules",
+		"wwwroot"
+	]
+}

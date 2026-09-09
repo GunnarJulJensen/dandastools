@@ -1,0 +1,108 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+	  <!--<TargetFrameworks>net9.0;net9.0-android;net9.0-ios;net9.0-maccatalyst</TargetFrameworks>-->
+	  <TargetFrameworks>net9.0</TargetFrameworks>
+	<ImplicitUsings>enable</ImplicitUsings>
+	<Nullable>enable</Nullable>
+	<PlatformTarget>AnyCPU</PlatformTarget>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Models\Brhoveddatum.cs" />
+    <Compile Remove="Models\Category.cs" />
+    <Compile Remove="Models\DbContextExtensions.cs" />
+    <Compile Remove="Models\DdgDelledningKoordView.cs" />
+    <Compile Remove="Models\DdgKnudeV.cs" />
+    <Compile Remove="Models\DdgLedningV.cs" />
+    <Compile Remove="Models\DdgOplandV.cs" />
+    <Compile Remove="Models\DdgUpdate.cs" />
+    <Compile Remove="Models\DdhAnnotation.cs" />
+    <Compile Remove="Models\DdhPriosymbology.cs" />
+    <Compile Remove="Models\DdhSetting.cs" />
+    <Compile Remove="Models\DdhSymbology.cs" />
+    <Compile Remove="Models\DdhVBygvaerk.cs" />
+    <Compile Remove="Models\DdhVDelopland.cs" />
+    <Compile Remove="Models\DdhVersion.cs" />
+    <Compile Remove="Models\DdhVKnude.cs" />
+    <Compile Remove="Models\DdhVLabelDelledning.cs" />
+    <Compile Remove="Models\DdhVLedning.cs" />
+    <Compile Remove="Models\DdhVLedningLaengde.cs" />
+    <Compile Remove="Models\DdhVOpland.cs" />
+    <Compile Remove="Models\DdhVProjekt.cs" />
+    <Compile Remove="Models\DdhVProjektDelledning.cs" />
+    <Compile Remove="Models\DdhVProjektKnude.cs" />
+    <Compile Remove="Models\Feature.cs" />
+    <Compile Remove="Models\GeometryColumn.cs" />
+    <Compile Remove="Models\GpDatakontrolAntDaeksler.cs" />
+    <Compile Remove="Models\GpDatakontrolAntOverloeb.cs" />
+    <Compile Remove="Models\GpDatakontrolBroend.cs" />
+    <Compile Remove="Models\GpDatakontrolBroend246.cs" />
+    <Compile Remove="Models\GpDatakontrolBroendBem.cs" />
+    <Compile Remove="Models\GpDatakontrolBroendTmp.cs" />
+    <Compile Remove="Models\GpDatakontrolBroendTmp246.cs" />
+    <Compile Remove="Models\GpDatakontrolBrrapAntal.cs" />
+    <Compile Remove="Models\GpDatakontrolBygvaerk.cs" />
+    <Compile Remove="Models\GpDatakontrolBygvaerk246.cs" />
+    <Compile Remove="Models\GpDatakontrolBygvaerkBem.cs" />
+    <Compile Remove="Models\GpDatakontrolBygvaerkTmp.cs" />
+    <Compile Remove="Models\GpDatakontrolBygvaerkTmp246.cs" />
+    <Compile Remove="Models\GpDatakontrolDelLedning.cs" />
+    <Compile Remove="Models\GpDatakontrolDelLedning246.cs" />
+    <Compile Remove="Models\GpDatakontrolDelledningBem.cs" />
+    <Compile Remove="Models\GpDatakontrolDelledningTmp.cs" />
+    <Compile Remove="Models\GpDatakontrolDelledningTmp246.cs" />
+    <Compile Remove="Models\GpDatakontrolNyesteTvInspektion.cs" />
+    <Compile Remove="Models\GpDatakontrolTvInspektion.cs" />
+    <Compile Remove="Models\GpDatakontrolTvInspektionBem.cs" />
+    <Compile Remove="Models\GpDatakontrolTvInspektionOld.cs" />
+    <Compile Remove="Models\GpDatakontrolTvInspektionTmp.cs" />
+    <Compile Remove="Models\GpDelledningLer.cs" />
+    <Compile Remove="Models\GpDelledningLerGeometry.cs" />
+    <Compile Remove="Models\GpDelledningLerKlasse.cs" />
+    <Compile Remove="Models\GpKnudeLer.cs" />
+    <Compile Remove="Models\GpLer20Oprindelse.cs" />
+    <Compile Remove="Models\GpRenoveringsanalyseJernbanebuffer.cs" />
+    <Compile Remove="Models\GpRenoveringsanalyseKategori.cs" />
+    <Compile Remove="Models\GpRenoveringsanalyseKategoriKryd.cs" />
+    <Compile Remove="Models\GpRenoveringsanalyseKnude.cs" />
+    <Compile Remove="Models\GpRenoveringsanalyseLedning.cs" />
+    <Compile Remove="Models\GpRenoveringsanalyseLedningView.cs" />
+    <Compile Remove="Models\GpRenoveringsanalyseManueltVurderet.cs" />
+    <Compile Remove="Models\GpRenoveringsanalyseMikeUrban.cs" />
+    <Compile Remove="Models\GpRenoveringsanalyseSetup.cs" />
+    <Compile Remove="Models\GpRenoveringsanalyseSetupOld.cs" />
+    <Compile Remove="Models\GpRenoveringsanalyseVejbuffer.cs" />
+    <Compile Remove="Models\IPHF_Provas_dandasContextProcedures.cs" />
+    <Compile Remove="Models\KDeloplandOprindBefStatus.cs" />
+    <Compile Remove="Models\KFareklasse.cs" />
+    <Compile Remove="Models\KLerKlasse.cs" />
+    <Compile Remove="Models\KNoejagtighed.cs" />
+    <Compile Remove="Models\Map.cs" />
+    <Compile Remove="Models\Mscatalog.cs" />
+    <Compile Remove="Models\Msform.cs" />
+    <Compile Remove="Models\OrbiconReplication.cs" />
+    <Compile Remove="Models\OrbiTrolAntDaeksler.cs" />
+    <Compile Remove="Models\PHF_Provas_dandasContextProcedures.cs" />
+    <Compile Remove="Models\SpatialRefSy.cs" />
+    <Compile Remove="Models\Ugcategory.cs" />
+    <Compile Remove="Models\Ugcommand.cs" />
+    <Compile Remove="Models\UgFeature.cs" />
+    <Compile Remove="Models\UgjoinCat.cs" />
+    <Compile Remove="Models\Ugmap.cs" />
+    <Compile Remove="Models\UgtableCat.cs" />
+    <Compile Remove="Models\ViewCatalog.cs" />
+    <Compile Remove="Models\Zonegraenser.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="EntityFrameworkCore.Jet" Version="5.0.0-alpha.1" />
+    <PackageReference Include="System.Data.OleDb" Version="8.0.0" />
+    <PackageReference Include="System.Data.SqlClient" Version="4.9.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DandasTools.Domain\DandasTools.Core.csproj" />
+  </ItemGroup>
+
+</Project>

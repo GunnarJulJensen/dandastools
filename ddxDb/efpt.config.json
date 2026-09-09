@@ -1,0 +1,1117 @@
+﻿{
+   "CodeGenerationMode": 3,
+   "ContextClassName": "PHF_Provas_dandasContext",
+   "ContextNamespace": null,
+   "DefaultDacpacSchema": null,
+   "FilterSchemas": false,
+   "IncludeConnectionString": false,
+   "ModelNamespace": null,
+   "OutputContextPath": null,
+   "OutputPath": "Models",
+   "PreserveCasingWithRegex": true,
+   "ProjectRootNamespace": "ddxDb",
+   "Schemas": null,
+   "SelectedHandlebarsLanguage": 2,
+   "SelectedToBeGenerated": 0,
+   "T4TemplatePath": null,
+   "Tables": [
+      {
+         "Name": "[AQUAIT\\phf-miel].[msforms]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[_OrbiconReplication]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Bassin]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[BRDokument]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[BRHoveddata]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Broend]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[BroendkatBund]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[BroendkatTop]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[BroendkatVaeg]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[BroendKlasse]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[BroendKlasseLoeb]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[BroendObservation]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[BroendObsLoeb]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[BroendTilstand]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[BRTilslutning]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[BRVurdering]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[BygvaerkKoord]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[category]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Daeksel]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Daekselkatalog]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[DANDASVersion]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[DAS5_TVObs]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[DAS5_TVRapport]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[DDG_Updates]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[DDH_annotation]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[DDH_priosymbology]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[DDH_settings]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[DDH_symbology]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[DDH_version]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Deklaration]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[DeklarationKoord]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Delledning]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Delopland]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[DeloplandKoord]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[DokKnude]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[DokLedning]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[DokMaaltBeregn]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[DokProjekt]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Dokument]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Ejerandel]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Ejerfordeling]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Ejerlav]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Feature]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Firma]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Foringskatalog]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[geometry_columns]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[GP_Delledning_LerGeometry]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[GP_Renoveringsanalyse_Jernbanebuffer]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[GP_Renoveringsanalyse_Kategori]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[GP_Renoveringsanalyse_KategoriKryds]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[GP_Renoveringsanalyse_Knude]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[GP_Renoveringsanalyse_Ledning]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[GP_Renoveringsanalyse_ManueltVurderet]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[GP_Renoveringsanalyse_MikeUrban]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[GP_Renoveringsanalyse_Setup]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[GP_Renoveringsanalyse_Setup_old]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[GP_Renoveringsanalyse_Vejbuffer]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[GpDatakontrol_Broend_Bem]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[GpDatakontrol_Broend_tmp]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[GpDatakontrol_Broend_tmp_2.4.6]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[GpDatakontrol_Bygvaerk_bem]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[GpDatakontrol_Bygvaerk_tmp]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[GpDatakontrol_Bygvaerk_tmp_2.4.6]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[GpDatakontrol_Delledning_Bem]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[GpDatakontrol_Delledning_tmp]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[GpDatakontrol_Delledning_tmp_2.4.6]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[GpDatakontrol_TvInspektion_bem]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[GpDatakontrol_TvInspektion_tmp]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_Aflastningstype]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_Bassin]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_BassinFunktion]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_BassinMateriale]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_BR_Beliggenhed]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_BR_Broendform]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_BR_Broendmat]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_BR_Daekselmat]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_BR_Daekseltype]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_BR_Element]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_BR_Inspafbrudt]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_BR_Inspmetode]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_BR_Nedstigning]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_BR_Obs]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_BR_Stikform]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_Broend]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_Broenddel]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_BroendForm]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_BroendMateriale]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_BrUdfoerelse]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_Daekselform]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_DaekselMateriale]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_DAS5_LednMat]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_DAS5TVObs]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_DAS5TVRenovering]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_DAS5TypeAfloeb]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_DeloplandOprindBefPlan]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_DeloplandOprindBefStatus]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_DokDigital]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_DokVideo]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_Dykker]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_EjerAreal]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_EjerKomponent]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_Fareklasse]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_ForingMateriale]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_ForingProfil]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_Jordparameter]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_KategoriAfloeb]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_Knude]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_KnudeHaendelse]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_KompleksBygvaerk]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_KoordSys]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_Kotesys]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_LednHaendelse]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_LedningMateriale]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_Ledningsfunktion]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_LedningTransport]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_LedningTvaersnit]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_LerKlasse]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_Nedgangsforhold]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_Nedsivning]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_Noejagtighed]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_Oplandsart]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_OprindelseDim]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_OprindelseKoord]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_OverfladeBelaeg]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_Overloeb]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_OverloebBeregn]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_OverloebKant]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_Prioritering]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_ProjektFormaal]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_ProjOpfoelgning]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_Punkt]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_PunktPaaLedning]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_Rapport]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_RegRetning]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_Regulering]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_Reguleringskomp]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_RoerKabel]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_Roertype]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_Samlingsmetode]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_SaneringBrMet]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_SaneringLedMet]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_SDR]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_Status]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_StatusTVRap]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_StikKnude]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_Tank]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_TekstJustering]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_TilladTilslut]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_Tilstand]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_Tryktrin]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_Tvaerprofil]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_TVBrug]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_TVDimBST]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_TVInspMetode]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_TVKomponent]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_TVMatBST]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_TVMateriale]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_TVMaalBST]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_TVNode]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_TVObs]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_TVTvaersnit]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_TVTypeAfloeb]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_TVVejrlig]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_TypeAfloeb]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_Udloebsform]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[K_Udskiller]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Knaekpunkt]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Knude]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[KnudeGeometri]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[KnudeHaendelse]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[KnudeVaerdi]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[KompleksBygvaerk]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[LabelDelledning]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[LabelLedning]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[LednHaendelse]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Ledning]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[LedningDeklaration]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[LedningRapport]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Lokalitet]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[maps]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[mscatalog]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Maalerbygvaerk]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[MaaltBeregn]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[MaaltBeregnKnude]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[MaaltBeregnLedn]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Nedsivning]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Opland]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[OplandKoord]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Oprindelse]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Overloeb]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[OverloebGrundlag]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[OverloebsBeskr]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Overloebskant]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Projekt]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[ProjektDelledning]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[ProjektKnude]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[ProjektKoord]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Pumpe]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Pumpekarakteristik]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Pumpekatalog]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Pumpestation]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Punkt]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Rapport]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[RapportFraTil]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Recipient]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[ReferenceSys]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Regulering]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[ReguleringsBeskr]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Renseanlaeg]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[RoerKabel]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[RoerKabelKoord]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Roerkatalog]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[RoerStandard]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[RoerTrapez]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[RoerTvaerprofil]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Sandfang]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[spatial_ref_sys]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[StikKnude]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Tank]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[TilsluttetAdresse]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[TvaerprofilBeskr]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[TVInspektion]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[TVObs]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Udloeb]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Udloebstilladelse]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[UdloebTilladDok]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Udskiller]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[ugcategory]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[ugcommand]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[ugFeature]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[ugjoin_cat]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[ugmap]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[ugtable_cat]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Vej]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[view_catalog]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Zonegraenser]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[ddg_DelledningKoordView]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[ddg_knude_v]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[ddg_ledning_v]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[ddg_opland_v]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[DDH_vBygvaerk]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[DDH_vDelopland]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[DDH_vKnude]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[DDH_vLabelDelledning]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[DDH_vLedning]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[DDH_vLedningLaengde]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[DDH_vOpland]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[DDH_vProjekt]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[DDH_vProjektDelledning]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[DDH_vProjektKnude]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[GP_Delledning_LER]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[GP_Delledning_LerKlasse]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[GP_Knude_LER]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[GP_Ler20_Oprindelse]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[GP_Renoveringsanalyse_LedningView]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[GpDatakontrol_antDaeksler]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[GpDatakontrol_antOverloeb]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[GpDatakontrol_broend]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[GpDatakontrol_broend_2.4.6]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[GpDatakontrol_BrrapAntal]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[GpDatakontrol_Bygvaerk]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[GpDatakontrol_Bygvaerk_2.4.6]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[GpDatakontrol_DelLedning]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[GpDatakontrol_DelLedning_2.4.6]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[GpDatakontrol_Nyeste_TvInspektion]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[GpDatakontrol_TvInspektion]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[GpDatakontrol_TvInspektion_old]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[OrbiTrol_antDaeksler]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[UpdateLerGeometry]",
+         "ObjectType": 1
+      }
+   ],
+   "UiHint": "pc10479\\mssqlserver01.PHF_Provas_dandas.dbo",
+   "UncountableWords": null,
+   "UseBoolPropertiesWithoutDefaultSql": false,
+   "UseDatabaseNames": false,
+   "UseDateOnlyTimeOnly": false,
+   "UseDbContextSplitting": false,
+   "UseDecimalDataAnnotationForSprocResult": true,
+   "UseFluentApiOnly": true,
+   "UseHandleBars": false,
+   "UseHierarchyId": false,
+   "UseInflector": true,
+   "UseLegacyPluralizer": false,
+   "UseManyToManyEntity": false,
+   "UseNoDefaultConstructor": false,
+   "UseNoNavigations": false,
+   "UseNoObjectFilter": false,
+   "UseNodaTime": false,
+   "UseNullableReferences": false,
+   "UseSchemaFolders": false,
+   "UseSchemaNamespaces": false,
+   "UseSpatial": false,
+   "UseT4": false
+}
