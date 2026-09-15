@@ -1,0 +1,48 @@
+@page "/dandasknude/{Id:int}"
+@using CoreDandasKnude = DandasTools.Core.Models.DandasKnude
+@using DandasTools.Core.Services
+@inject NavigationManager navManager
+@inject KnudeService KnudeService
+
+<h3>Knude</h3>
+
+@if (loading)
+{
+	<MudProgressCircular Indeterminate="true" Color="Color.Primary" />
+}
+else if (knude == null)
+{
+	<MudAlert Severity="Severity.Warning">Knude med Id @Id blev ikke fundet.</MudAlert>
+}
+else
+{
+	<MudCard Class="mt-3">
+		<MudCardContent>
+			<MudText Typo="Typo.body1"><strong>Id:</strong> @knude.Id</MudText>
+			<MudText Typo="Typo.body1"><strong>KnudeKode:</strong> @knude.KnudeKode</MudText>
+			<MudText Typo="Typo.body1"><strong>Knudenavn:</strong> @knude.Knudenavn</MudText>
+			<MudText Typo="Typo.body1"><strong>KategoriAfloebKode:</strong> @knude.KategoriAfloebKode</MudText>
+			<MudText Typo="Typo.body1"><strong>TypeAfloebKode:</strong> @knude.TypeAfloebKode</MudText>
+			<MudText Typo="Typo.body1"><strong>Wkt:</strong> @knude.Wkt</MudText>
+		</MudCardContent>
+	</MudCard>
+}
+
+<MudButton Variant="Variant.Filled" Color="Color.Primary" Class="mt-3" OnClick="@(() => navManager.NavigateTo("/dandas"))">
+	Tilbage
+</MudButton>
+
+@code {
+	[Parameter]
+	public int Id { get; set; }
+
+	private CoreDandasKnude? knude;
+	private bool loading = true;
+
+	protected override async Task OnInitializedAsync()
+	{
+		loading = true;
+		knude = await KnudeService.GetKnudeById(Id);
+		loading = false;
+	}
+}

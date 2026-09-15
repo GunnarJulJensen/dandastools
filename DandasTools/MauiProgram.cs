@@ -2,6 +2,7 @@
 using DandasTools.Core.Services;
 using DandasTools.Core.Interfaces;
 using DandasTools.Infrastructure.Repository;
+using MudBlazor.Services;
 
 
 namespace DandasTools
@@ -19,6 +20,7 @@ namespace DandasTools
                 });
 
             builder.Services.AddMauiBlazorWebView();
+            builder.Services.AddMudServices();
             builder.Services.AddSingleton<DatabaseState>();
             builder.Services.AddScoped<IKnudeRepository, KnudeRepository>();
             builder.Services.AddScoped<KnudeService>();

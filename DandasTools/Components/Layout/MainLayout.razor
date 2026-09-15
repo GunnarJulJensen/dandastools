@@ -1,4 +1,11 @@
 ﻿@inherits LayoutComponentBase
+@inject IJSRuntime JS
+@inject DandasTools.Core.Services.DatabaseState DbState
+
+<MudThemeProvider />
+<MudPopoverProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
 
 <div class="page">
     <div class="sidebar">
@@ -15,3 +22,26 @@
         </article>
     </main>
 </div>
+
+@code {
+    private const string StorageKey = "SelectedDatabasePath";
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && !DbState.HasSelectedDatabase)
+        {
+            try
+            {
+                var savedPath = await JS.InvokeAsync<string?>("localStorage.getItem", StorageKey);
+                if (!string.IsNullOrEmpty(savedPath))
+                {
+                    DbState.SelectedDatabasePath = savedPath;
+                }
+            }
+            catch
+            {
+                // JS interop kan fejle hvis WebView ikke er helt klar; ignorer og fortsæt uden gemt sti.
+            }
+        }
+    }
+}

@@ -1,6 +1,7 @@
 ﻿@page "/dandas"
 @using DandasTools.Core.Models
 @using DandasTools.Core.Services
+@using CoreDandasKnude = DandasTools.Core.Models.DandasKnude
 @inject IJSRuntime JS
 @inject NavigationManager navManager
 @inject DatabaseState DbState
@@ -12,49 +13,53 @@
 <button class="btn btn-primary" @onclick="PickFileAsync">Vælg fil</button>
 @if (!string.IsNullOrEmpty(selectedFilePath))
 {
-    <div class="mt-3 card p-3">
-        <h5>Filoplysninger:</h5>
-        <p><strong>Navn:</strong> @selectedFileName</p>
-        <p><strong>Fuld Sti:</strong> <code>@selectedFilePath</code></p>
-        <p><strong>Antal knuder:</strong> @knudeAntal</p>
-        @if (fileContent != null)
-        {
-            <p><strong>Indhold (første 200 tegn):</strong></p>
-            <pre>@fileContent</pre>
-        }
-    </div>
-	<table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>KnudeKode</th>
-                <th>Knudenavn</th>
-                <th>KategoriAfloebKode</th>
-                <th>TypeAfloebKode</th>
-                <th>Wkt</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var knude in knuder)
-            {
-                <tr>
-                    <td>@knude.Id</td>
-                    <td>@knude.KnudeKode</td>
-                    <td>@knude.Knudenavn</td>
-                    <td>@knude.KategoriAfloebKode</td>
-                    <td>@knude.TypeAfloebKode</td>
-                    <td>@knude.Wkt</td>
-                </tr>
-            }
-        </tbody>
-    </table>
+	<div class="mt-3 card p-3">
+		<h5>Filoplysninger:</h5>
+		<p><strong>Navn:</strong> @selectedFileName</p>
+		<p><strong>Fuld Sti:</strong> <code>@selectedFilePath</code></p>
+		<p><strong>Antal knuder:</strong> @knudeAntal</p>
+		@if (fileContent != null)
+		{
+			<p><strong>Indhold (første 200 tegn):</strong></p>
+			<pre>@fileContent</pre>
+		}
+	</div>
+	<MudTable 
+		@ref="table" 
+		ServerData="ServerReload" 
+		Hover="true" 
+		Dense="true" 
+		Striped="true"
+		Class="dandas-table" 
+		T="CoreDandasKnude"
+		OnRowClick="@OnRowClick">
+		<HeaderContent>
+			<MudTh Class="fw-bold text-uppercase">Id</MudTh>
+			<MudTh Class="fw-bold text-uppercase">KnudeKode</MudTh>
+			<MudTh Class="fw-bold text-uppercase">Knudenavn</MudTh>
+			<MudTh Class="fw-bold text-uppercase">Kategori</MudTh>
+			<MudTh Class="fw-bold text-uppercase">TypeAfløb</MudTh>
+		</HeaderContent>
+		<RowTemplate>
+			<MudTd DataLabel="Id">@context.Id</MudTd>
+			<MudTd DataLabel="KnudeKode">@context.KnudeKode</MudTd>
+			<MudTd DataLabel="Knudenavn">@context.Knudenavn</MudTd>
+			<MudTd DataLabel="Kategori">@context.KategoriAfloebKode</MudTd>
+			<MudTd DataLabel="TypeAfløb">@context.TypeAfloebKode</MudTd>
+		</RowTemplate>
+		<PagerContent>
+			<MudTablePager PageSizeOptions="new int[] { 5, 10, 25, 50 }"
+						   RowsPerPageString="Rækker per side"
+						   OnPageChanged="OnPageChanged" />
+		</PagerContent>
+	</MudTable>
 }
 <button class="btn btn-primary" @onclick="OpenDB">Åbn database</button>
 @if (!string.IsNullOrEmpty(errorMessage))
 {
-    <div class="alert alert-danger mt-3">@errorMessage</div>
+	<div class="alert alert-danger mt-3">@errorMessage</div>
 }
-<br />  
+<br />
 
 <button @onclick="RunTS">Beregn i TypeScript</button>
 <p>Resultat: @result</p>
@@ -62,20 +67,63 @@
 @code {
 	private int result;
 	private int knudeAntal;
-	private List<DandasKnude>  knuder = new List<DandasKnude>();
+	private List<CoreDandasKnude> knuder = new List<CoreDandasKnude>();
 	private string? selectedFileName;
 	private string? selectedFilePath;
 	private string? fileContent;
 	private string? errorMessage;
+	private MudTable<CoreDandasKnude>? table;
+
+	private async Task<TableData<CoreDandasKnude>> ServerReload(TableState state, CancellationToken cancellationToken)
+	{
+		if (string.IsNullOrEmpty(selectedFilePath))
+		{
+			return new TableData<CoreDandasKnude> { TotalItems = 0, Items = new List<CoreDandasKnude>() };
+		}
+
+		var start = state.Page * state.PageSize;
+		var items = await KnudeService.GetKnudeListe(start, state.PageSize);
+		knuder = items;
+
+		return new TableData<CoreDandasKnude>
+		{
+			TotalItems = knudeAntal,
+			Items = items
+		};
+	}
+
+	private Task OnPageChanged(int page)
+	{
+		Console.WriteLine($"MudTable side skiftet til: {page}");
+		return Task.CompletedTask;
+	}
+
+	private Task OnRowClick(TableRowClickEventArgs<CoreDandasKnude> args)
+	{
+		if (args.Item != null)
+		{
+			navManager.NavigateTo($"/dandasknude/{args.Item.Id}");
+		}
+		return Task.CompletedTask;
+	}
 	private async Task RunTS()
 	{
 		result = await JS.InvokeAsync<int>("myTSLibrary.calculateTotal", 10, 25);
 
 	}
 
-	protected override void OnInitialized()
+	protected override async Task OnInitializedAsync()
 	{
 		DbState.OnChange += StateHasChanged;
+
+		// Genskab valgt fil, hvis den allerede er sat (f.eks. efter navigation tilbage fra en anden side)
+		if (DbState.HasSelectedDatabase)
+		{
+			selectedFilePath = DbState.SelectedDatabasePath;
+			selectedFileName = Path.GetFileName(selectedFilePath);
+
+			knudeAntal = await KnudeService.GetKnudeAntal();
+		}
 	}
 
 	private async Task PickFileAsync()
@@ -87,24 +135,24 @@
 			// 1. Definer tilpasset filtype for .mdb
 			var mdbFileType = new FilePickerFileType(
 				new Dictionary<DevicePlatform, IEnumerable<string>>
-                {
-                    // Windows: Filendelsen inklusiv punktum
-                    { DevicePlatform.WinUI, new[] { ".mdb" } },
+				{
+					// Windows: Filendelsen inklusiv punktum
+					{ DevicePlatform.WinUI, new[] { ".mdb" } },
 
 // Android: MIME-type (Access-databaser bruger ofte dette)
-                    { DevicePlatform.Android, new[] { "application/x-msaccess", "application/msaccess" } },
+					{ DevicePlatform.Android, new[] { "application/x-msaccess", "application/msaccess" } },
 
 // macOS og iOS: Uniform Type Identifier (UTI) eller filendelse
-                    { DevicePlatform.MacCatalyst, new[] { "com.microsoft.access.database", "mdb" } },
-                    { DevicePlatform.iOS, new[] { "com.microsoft.access.database", "mdb" } }
-                });
+					{ DevicePlatform.MacCatalyst, new[] { "com.microsoft.access.database", "mdb" } },
+					{ DevicePlatform.iOS, new[] { "com.microsoft.access.database", "mdb" } }
+				});
 
 			// 2. Sæt mulighederne i PickOptions
 			var options = new PickOptions
-            {
-                PickerTitle = "Vælg venligst en .mdb databasefil",
-                FileTypes = mdbFileType
-            };
+			{
+				PickerTitle = "Vælg venligst en .mdb databasefil",
+				FileTypes = mdbFileType
+			};
 
 			// 3. Åbn filvælgeren
 			FileResult? result = await FilePicker.Default.PickAsync(options);
@@ -130,14 +178,20 @@
 		if (!string.IsNullOrEmpty(selectedFilePath))
 		{
 			DbState.SelectedDatabasePath = selectedFilePath;
-			 
 
-			knudeAntal =  await KnudeService.GetKnudeAntal(); 
-			knuder = await KnudeService.GetKnudeListe(0,10);
+			// Gem den valgte fil i localStorage, så den kan genindlæses næste gang appen startes
+			await JS.InvokeVoidAsync("localStorage.setItem", "SelectedDatabasePath", selectedFilePath);
+
+			knudeAntal = await KnudeService.GetKnudeAntal();
+
+			if (table != null)
+			{
+				await table.ReloadServerData();
+			}
 		}
 		else
 		{
 			errorMessage = "Ingen fil valgt. Vælg venligst en .mdb fil først.";
 		}
-	}   
+	}
 }

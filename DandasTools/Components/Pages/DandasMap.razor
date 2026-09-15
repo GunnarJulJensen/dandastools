@@ -1,0 +1,16 @@
+@page "/dandasmap"
+@inject IJSRuntime JS
+
+<h3>Danmarkskort</h3>
+
+<div id="dandas-map" style="width: 100%; height: 75vh;"></div>
+
+@code {
+	protected override async Task OnAfterRenderAsync(bool firstRender)
+	{
+		if (firstRender)
+		{
+			await JS.InvokeVoidAsync("dandasMap.initMap", "dandas-map");
+		}
+	}
+}
