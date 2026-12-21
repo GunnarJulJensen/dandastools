@@ -26,3 +26,4 @@ Dette projekt har en reference til DandasTools.Core samt dine databasedrivere (f
 * `  3. DandasTools.UI (MAUI Blazor App) `
 UI-projektet samler det hele. Det har referencer til både Core (for modeller og state) og Infrastructure
 (for at registrere repositories i DI containeren ved opstart).
+# dotnet run --project DandasTools\DandasTools.UI.csproj --framework net9.0-windows10.0.19041.0

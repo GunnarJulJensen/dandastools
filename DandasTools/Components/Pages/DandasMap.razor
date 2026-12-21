@@ -3,14 +3,30 @@
 
 <h3>Danmarkskort</h3>
 
-<div id="dandas-map" style="width: 100%; height: 75vh;"></div>
+<MudAlert Severity="Severity.Info" Class="mb-2">
+	For at vise det officielle danske SDFI-baggrundskort skal du have en gratis konto p&aring;
+	<MudLink Href="https://datafordeler.dk" Target="_blank">datafordeler.dk</MudLink> og indtaste dit brugertoken nedenfor.
+	Uden token vises OpenStreetMap som baggrundskort.
+</MudAlert>
+
+<MudTextField T="string" @bind-Value="sdfiToken" Label="Datafordeler token (valgfri)" Class="mb-2" />
+<MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="ReloadMap" Class="mb-3">Genindl&aelig;s kort</MudButton>
+
+<div id="dandas-map" style="width: 100%; height: 70vh;"></div>
 
 @code {
+	private string? sdfiToken;
+
 	protected override async Task OnAfterRenderAsync(bool firstRender)
 	{
 		if (firstRender)
 		{
-			await JS.InvokeVoidAsync("dandasMap.initMap", "dandas-map");
+			await JS.InvokeVoidAsync("dandasMap.initMap", "dandas-map", sdfiToken);
 		}
+	}
+
+	private async Task ReloadMap()
+	{
+		await JS.InvokeVoidAsync("dandasMap.initMap", "dandas-map", sdfiToken);
 	}
 }

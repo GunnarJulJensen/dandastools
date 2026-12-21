@@ -24,6 +24,7 @@ namespace DandasTools
             builder.Services.AddSingleton<DatabaseState>();
             builder.Services.AddScoped<IKnudeRepository, KnudeRepository>();
             builder.Services.AddScoped<KnudeService>();
+            builder.Services.AddScoped<IXmlImportService, XmlImportService>();
 
 
 #if DEBUG

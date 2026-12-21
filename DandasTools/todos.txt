@@ -1,0 +1,8 @@
+Rather than adding GeoServer (which would be an unnecessary extra hop), I wired DandasMap.razor to consume Denmark's official SDFI/Datafordeler WMS service directly from OpenLayers:
+1.	wwwroot/js/dandasMap.js — initMap now optionally accepts an sdfiUserToken. If provided, it adds a TileWMS layer pointing at https://api.dataforsyningen.dk/topo_skaermkort (the "Skærmkort dæmpet" basemap) with the token appended as a query param. If no token is supplied, it falls back to the plain OpenStreetMap layer already in place.
+2.	DandasMap.razor — added a MudTextField for entering a Datafordeler token, an info MudAlert explaining that a free account is required, and a "Genindlæs kort" button to reload the map with/without the SDFI layer.
+Next steps you'll need to do
+•	Register a free account at https://datafordeler.dk (or https://dataforsyningen.dk) to get a username/token for the SDFI WMS service.
+•	Confirm the exact layer name/service you want (dtk_skaermkort_daempet is a guess based on common Danish basemap naming — check the Datafordeler service catalog for the exact WMS GetCapabilities URL and layer name for your account tier).
+•	Consider persisting the token via the same localStorage pattern used for the database path, so the user doesn't have to re-enter it every session — I can add that if you'd like.
+Let me know if you'd like the token persisted to localStorage as well, similar to the selected database path.

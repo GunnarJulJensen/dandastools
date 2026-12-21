@@ -1,0 +1,141 @@
+@page "/create-project"
+@inject DatabaseState DbState
+@inject IJSRuntime JS
+
+<MudContainer MaxWidth="MaxWidth.Medium" Class="pa-4">
+    <MudText Typo="Typo.h4" Class="mb-4">Nyt Dandas-projekt</MudText>
+
+    <MudPaper Class="pa-4">
+        <MudTextField @bind-Value="projectName"
+                      Label="Projektnavn"
+                      Placeholder="Mit Dandas-projekt"
+                      Required="true"
+                      Immediate="true"
+                      Variant="Variant.Outlined"
+                      Class="mb-4" />
+
+        <MudTextField @bind-Value="destinationFolder"
+                      Label="Projektmappe"
+                      Required="true"
+                      Variant="Variant.Outlined"
+                      Class="mb-2" />
+
+        <MudText Typo="Typo.caption" Color="Color.Secondary" Class="mb-4">
+            Databasen oprettes som @DatabaseFileName
+        </MudText>
+
+        @if (!string.IsNullOrEmpty(statusMessage))
+        {
+            <MudAlert Severity="@statusSeverity" Variant="Variant.Filled" Class="mb-4">
+                @statusMessage
+            </MudAlert>
+        }
+
+        <MudButton Variant="Variant.Filled"
+                   Color="Color.Primary"
+                   StartIcon="@Icons.Material.Filled.CreateNewFolder"
+                   Disabled="@isCreating"
+                   OnClick="CreateProjectAsync">
+            @if (isCreating)
+            {
+                <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="mr-2" />
+            }
+            Opret projekt
+        </MudButton>
+    </MudPaper>
+</MudContainer>
+
+@code {
+    private const string TemplateFileName = "dandas-template.mdb";
+
+    private string projectName = "Nyt Dandas-projekt";
+    private string destinationFolder = Path.Combine(FileSystem.AppDataDirectory, "DandasProjects");
+    private string statusMessage = "Skabelonen dandas-template.mdb skal placeres i Resources/Raw, før projektet kan oprettes.";
+    private Severity statusSeverity = Severity.Info;
+    private bool isCreating;
+
+    private string SafeProjectName
+    {
+        get
+        {
+            var invalidCharacters = Path.GetInvalidFileNameChars();
+            var safeName = new string(projectName
+                .Trim()
+                .Select(character => invalidCharacters.Contains(character) ? '_' : character)
+                .ToArray());
+
+            return string.IsNullOrWhiteSpace(safeName) ? "Nyt Dandas-projekt" : safeName;
+        }
+    }
+
+    private string DatabaseFileName =>
+        string.IsNullOrWhiteSpace(projectName) ? "projektname.mdb" : $"{SafeProjectName}.mdb";
+
+    protected override void OnInitialized()
+    {
+        statusMessage = "Skabelonen dandas-template.mdb skal placeres i Resources/Raw, før projektet kan oprettes.";
+    }
+
+    private async Task CreateProjectAsync()
+    {
+        if (isCreating)
+        {
+            return;
+        }
+
+        isCreating = true;
+        statusMessage = null;
+
+        try
+        {
+            if (string.IsNullOrWhiteSpace(projectName))
+            {
+                statusSeverity = Severity.Warning;
+                statusMessage = "Angiv et projektnavn.";
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(destinationFolder))
+            {
+                statusSeverity = Severity.Warning;
+                statusMessage = "Vælg en projektmappe.";
+                return;
+            }
+
+            await using var templateStream = await FileSystem.OpenAppPackageFileAsync(TemplateFileName);
+            var projectFolder = Path.Combine(destinationFolder, SafeProjectName);
+            Directory.CreateDirectory(projectFolder);
+
+            var databasePath = Path.Combine(projectFolder, $"{SafeProjectName}.mdb");
+            if (File.Exists(databasePath))
+            {
+                statusSeverity = Severity.Warning;
+                statusMessage = $"Databasen findes allerede: {databasePath}";
+                return;
+            }
+
+            await using var databaseStream = File.Create(databasePath);
+            await templateStream.CopyToAsync(databaseStream);
+
+            DbState.SelectedDatabasePath = databasePath;
+            await JS.InvokeVoidAsync("localStorage.setItem", "SelectedDatabasePath", databasePath);
+
+            statusSeverity = Severity.Success;
+            statusMessage = $"Projekt oprettet: {databasePath}";
+        }
+        catch (FileNotFoundException)
+        {
+            statusSeverity = Severity.Warning;
+            statusMessage = $"Skabelonen '{TemplateFileName}' blev ikke fundet i Resources/Raw.";
+        }
+        catch (Exception exception)
+        {
+            statusSeverity = Severity.Error;
+            statusMessage = $"Projektet kunne ikke oprettes: {exception.Message}";
+        }
+        finally
+        {
+            isCreating = false;
+        }
+    }
+}

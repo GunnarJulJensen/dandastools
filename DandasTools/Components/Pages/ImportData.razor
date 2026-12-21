@@ -1,0 +1,123 @@
+@page "/import-data"
+@implements IDisposable
+@inject DatabaseState DbState
+@inject IXmlImportService XmlImportService
+
+<MudContainer MaxWidth="MaxWidth.Medium" Class="pa-4">
+    <MudText Typo="Typo.h4" Class="mb-4">Importer data</MudText>
+
+    @if (!DbState.HasSelectedDatabase)
+    {
+        <MudAlert Severity="Severity.Warning" Variant="Variant.Filled" Class="mb-4">
+            Opret eller vælg et Dandas-projekt, før du importerer data.
+        </MudAlert>
+    }
+    else
+    {
+        <MudText Typo="Typo.body1" Class="mb-4">
+            Aktivt projekt: <strong>@DbState.SelectedDatabasePath</strong>
+        </MudText>
+    }
+
+    <MudPaper Class="pa-4">
+        <MudText Typo="Typo.body1" Class="mb-3">
+            Vælg en XML-fil, der skal importeres i det aktive projekt.
+        </MudText>
+
+        <MudButton Variant="Variant.Filled"
+                   Color="Color.Primary"
+                   StartIcon="@Icons.Material.Filled.UploadFile"
+                   Disabled="@isImporting"
+                   OnClick="PickXmlFileAsync">
+            Vælg XML-fil
+        </MudButton>
+
+        @if (!string.IsNullOrEmpty(selectedFileName))
+        {
+            <MudText Typo="Typo.body2" Class="mt-4">
+                Valgt fil: <strong>@selectedFileName</strong>
+            </MudText>
+        }
+
+        @if (!string.IsNullOrEmpty(statusMessage))
+        {
+            <MudAlert Severity="@statusSeverity" Variant="Variant.Filled" Class="mt-4">
+                @statusMessage
+            </MudAlert>
+        }
+    </MudPaper>
+</MudContainer>
+
+@code {
+    private string? selectedFileName;
+    private string? statusMessage;
+    private Severity statusSeverity = Severity.Info;
+    private bool isImporting;
+
+    protected override void OnInitialized()
+    {
+        DbState.OnChange += StateHasChanged;
+    }
+
+    public void Dispose()
+    {
+        DbState.OnChange -= StateHasChanged;
+    }
+
+    private async Task PickXmlFileAsync()
+    {
+        if (!DbState.HasSelectedDatabase)
+        {
+            statusSeverity = Severity.Warning;
+            statusMessage = "Der er ikke valgt et aktivt Dandas-projekt.";
+            return;
+        }
+
+        statusMessage = null;
+        selectedFileName = null;
+
+        try
+        {
+            var xmlFileType = new FilePickerFileType(
+                new Dictionary<DevicePlatform, IEnumerable<string>>
+                {
+                    { DevicePlatform.WinUI, new[] { ".xml" } },
+                    { DevicePlatform.Android, new[] { "text/xml", "application/xml" } },
+                    { DevicePlatform.iOS, new[] { "public.xml" } },
+                    { DevicePlatform.MacCatalyst, new[] { "public.xml" } }
+                });
+
+            var result = await FilePicker.Default.PickAsync(new PickOptions
+            {
+                PickerTitle = "Vælg XML-fil",
+                FileTypes = xmlFileType
+            });
+
+            if (result == null)
+            {
+                return;
+            }
+
+            selectedFileName = result.FileName;
+            isImporting = true;
+
+            await using var stream = await result.OpenReadAsync();
+            var importResult = await XmlImportService.ImportAsync(
+                stream,
+                DbState.SelectedDatabasePath!,
+                CancellationToken.None);
+
+            statusSeverity = importResult.IsSuccess ? Severity.Success : Severity.Info;
+            statusMessage = importResult.Message;
+        }
+        catch (Exception exception)
+        {
+            statusSeverity = Severity.Error;
+            statusMessage = $"XML-filen kunne ikke importeres: {exception.Message}";
+        }
+        finally
+        {
+            isImporting = false;
+        }
+    }
+}
