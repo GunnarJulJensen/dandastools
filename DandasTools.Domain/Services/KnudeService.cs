@@ -78,7 +78,7 @@ namespace DandasTools.Core.Services
         {
             try
             {
-                var antal = await _knudeRepository.GetKnudeAntal();
+                var antal = await _knudeRepository.GetKnudeCount();
                 return antal;
             }
             catch (Exception ex)

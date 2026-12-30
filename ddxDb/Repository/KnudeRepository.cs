@@ -51,7 +51,7 @@ namespace DandasTools.Infrastructure.Repository
             throw new NotImplementedException();
         }
 
-        public async Task<int> GetKnudeAntal()
+        public async Task<int> GetKnudeCount()
         {
             return await DBContext.Knudes.CountAsync();
         }
@@ -62,7 +62,7 @@ namespace DandasTools.Infrastructure.Repository
             {
                 return new List<DandasKnude>();
             }
-            if (start < 0 || count <= 0 || start >= await GetKnudeAntal())
+            if (start < 0 || count <= 0 || start >= await GetKnudeCount())
             {
                 return new List<DandasKnude>();
             }
@@ -94,6 +94,11 @@ namespace DandasTools.Infrastructure.Repository
                     Wkt = wkt,
                 };
             }).ToList();
+        }
+
+        public async Task<int> GetKnuderCount()
+        {
+            return await GetKnudeCount();
         }
     }
 }

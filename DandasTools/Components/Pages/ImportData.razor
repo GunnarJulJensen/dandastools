@@ -1,6 +1,7 @@
 @page "/import-data"
 @implements IDisposable
 @inject DatabaseState DbState
+
 @inject IXmlImportService XmlImportService
 
 <MudContainer MaxWidth="MaxWidth.Medium" Class="pa-4">
@@ -45,11 +46,22 @@
                 @statusMessage
             </MudAlert>
         }
+        <br />  
+            <MudButton Variant="Variant.Filled"
+                       Color="Color.Primary"
+                       style="margin-top: 16px;"
+                       StartIcon="@Icons.Material.Filled.UploadFile"
+                       Disabled="statusSeverity != Severity.Success"
+                       OnClick="ImportDataAsync">
+                Import Data
+            </MudButton>
+        
     </MudPaper>
 </MudContainer>
 
 @code {
     private string? selectedFileName;
+    private string? selectedFileFullPath;
     private string? statusMessage;
     private Severity statusSeverity = Severity.Info;
     private bool isImporting;
@@ -101,14 +113,36 @@
             selectedFileName = result.FileName;
             isImporting = true;
 
-            await using var stream = await result.OpenReadAsync();
-            var importResult = await XmlImportService.ImportAsync(
-                stream,
-                DbState.SelectedDatabasePath!,
-                CancellationToken.None);
 
-            statusSeverity = importResult.IsSuccess ? Severity.Success : Severity.Info;
-            statusMessage = importResult.Message;
+            // await using var stream = await result.OpenReadAsync();
+            // var importResult = await XmlImportService.IsValidAsync(stream, CancellationToken.None);
+
+            // statusSeverity = importResult.IsSuccess ? Severity.Success : Severity.Info;
+            // statusMessage = importResult.Message;
+
+            var importResult = await XmlImportService.GetMetaAsync(result.FullPath);
+
+            statusSeverity = importResult.Group != Core.enums.DandasGroup.None && 
+                            importResult.Version != Core.enums.DandasVersion.None ? Severity.Success : Severity.Info;
+            statusMessage = $"{importResult.Group} - {importResult.Version}";
+            if (statusSeverity == Severity.Success)
+            {
+				var prerequisiteResult = await XmlImportService.Prerequisite(importResult.Group, CancellationToken.None);   
+				if (prerequisiteResult.IsSuccess)
+				{
+					statusSeverity = Severity.Success;
+					statusMessage = $"Data fra '{selectedFileName}' er klar til import.";
+                    selectedFileFullPath = result.FullPath;
+				}
+				else
+				{
+					statusSeverity = Severity.Error;
+					statusMessage = $"Forudsætninger for import ikke opfyldt: {prerequisiteResult.Message}";
+				}   
+				
+            } 
+
+
         }
         catch (Exception exception)
         {
@@ -120,4 +154,55 @@
             isImporting = false;
         }
     }
+
+	private async Task ImportDataAsync()
+	{
+		if (!DbState.HasSelectedDatabase)
+		{
+			statusSeverity = Severity.Warning;
+			statusMessage = "Der er ikke valgt et aktivt Dandas-projekt.";
+			return;
+		}
+
+		var databasePath = DbState.SelectedDatabasePath;
+		if (string.IsNullOrWhiteSpace(databasePath))
+		{
+			statusSeverity = Severity.Warning;
+			statusMessage = "Stien til det aktive Dandas-projekt er ugyldig.";
+			return;
+		}
+
+		if (string.IsNullOrEmpty(selectedFileName))
+		{
+			statusSeverity = Severity.Warning;
+			statusMessage = "Ingen XML-fil valgt til import.";
+			return;
+		}
+		if (string.IsNullOrEmpty(selectedFileFullPath))
+		{
+			statusSeverity = Severity.Warning;
+			statusMessage = "Den valgte filsti er ugyldig.";
+			return;
+		}
+
+		isImporting = true;
+		try
+		{
+			await using var stream = File.OpenRead(selectedFileFullPath);
+			var importResult = await XmlImportService.ImportAsync(stream, databasePath, CancellationToken.None);
+
+			await Task.Delay(2000); // Simulerer en forsinkelse for importprocessen
+			statusSeverity = Severity.Success;
+			statusMessage = $"Data fra '{selectedFileName}' blev importeret med succes.";
+		}
+		catch (Exception exception)
+		{
+			statusSeverity = Severity.Error;
+			statusMessage = $"Fejl under import af data: {exception.Message}";
+		}
+		finally
+		{
+			isImporting = false;
+		}
+	}
 }

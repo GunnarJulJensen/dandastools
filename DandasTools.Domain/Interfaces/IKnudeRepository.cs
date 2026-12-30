@@ -8,9 +8,10 @@ namespace DandasTools.Core.Interfaces
         Task<DandasKnude?> GetFysiskKnudeByIdAsync(int id);
         Task<DandasKnude?> GetFysiskKnudeByNameAsync(string name);
         Task<List<DandasKnude>> GetFysiskeKnuderAsync();
-        Task<int> GetKnudeAntal();
+        Task<int> GetKnudeCount();
 
         Task  <List<DandasKnude>> KnudeListe(int start, int count );    
+        
     }
 
     
